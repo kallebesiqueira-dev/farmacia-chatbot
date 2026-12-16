@@ -1,5 +1,16 @@
 # Farmacia AI Assistant
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/WhatsApp-handoff-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp">
+  <img src="https://img.shields.io/badge/license-MIT-A855F7?style=for-the-badge" alt="license">
+</p>
+
+<p align="center"><img src="docs/screenshot.png" alt="Farmacia AI Assistant" width="820"></p>
+
+
 Virtual pharmacy assistant with a modern web interface, Django backend, and React frontend. The project is designed to answer common symptom questions, guide users through product-related inquiries, and make it easier to continue the conversation on WhatsApp.
 
 The chatbot primarily supports Italian and English, with offline fallback behavior when the backend or AI provider is unavailable.
@@ -257,4 +268,15 @@ Read [SECURITY.md](SECURITY.md) before publishing the project or configuring sen
 ## License
 
 This project is licensed under the [MIT](LICENSE) license.
-]]>
+
+---
+
+<div align="center">
+
+**Built by [Kallebe Gallo](https://github.com/kallebesiqueira-dev)** · Full-Stack AI Engineer · co-founder of [CTRL Agency](https://ctrlagency.dev)
+
+If you find this project useful, please ⭐ **star the repo** and [**follow me on GitHub**](https://github.com/kallebesiqueira-dev) for more.
+
+[Portfolio](https://kallebegallo.ctrlagency.dev) · [LinkedIn](https://www.linkedin.com/in/kallebe-gallo-a55b01211) · [Email](mailto:kallebesiqueira@gmail.com)
+
+</div>
