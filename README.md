@@ -265,6 +265,37 @@ Supported filters for `/api/products/`:
 
 Read [SECURITY.md](SECURITY.md) before publishing the project or configuring sensitive variables in production.
 
+## 🧩 Architecture & UML
+
+> Diagrams written in [Mermaid](https://mermaid.js.org), derived from the code (schema and dependencies) and rendered natively by GitHub.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    U([Customer]) --> FE[React chat UI]
+    FE -->|REST| API[Django REST Framework]
+    API --> DB[(Django ORM DB)]
+    API --> AI[OpenAI]
+    FE -->|handoff| WA[WhatsApp]
+```
+
+### Data model (ER)
+
+```mermaid
+erDiagram
+    Product {
+        string name
+        decimal price
+        datetime created_at
+    }
+    ChatLog {
+        string message
+        string response
+    }
+```
+
+
 ## License
 
 This project is licensed under the [MIT](LICENSE) license.
