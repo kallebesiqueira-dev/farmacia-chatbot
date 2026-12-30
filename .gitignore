@@ -37,3 +37,8 @@ desktop.ini
 
 # Logs
 *.log
+
+# Tests
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
