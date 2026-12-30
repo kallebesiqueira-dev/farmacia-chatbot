@@ -1,0 +1,7 @@
+.git
+docs
+frontend
+**/__pycache__
+**/.env
+**/*.sqlite3
+**/staticfiles

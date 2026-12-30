@@ -1,80 +1,55 @@
-"""
-Modelli per l'app Pharmacy.
-Gestisce il catalogo prodotti della farmacia.
-"""
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
-class Product(models.Model):
-    """
-    Prodotto disponibile in farmacia.
-    Modello base predisposto per estensioni future (categorie, immagini, etc.).
-    """
-    CATEGORY_CHOICES = [
-        ('farmaco', 'Farmaco'),
-        ('integratore', 'Integratore'),
-        ('cosmetico', 'Cosmetico'),
-        ('dispositivo', 'Dispositivo Medico'),
-        ('igiene', 'Igiene Personale'),
-        ('altro', 'Altro'),
-    ]
-
-    name = models.CharField(
-        max_length=200,
-        verbose_name='Nome Prodotto',
-        db_index=True,
-    )
-    description = models.TextField(
-        verbose_name='Descrizione',
-        blank=True,
-    )
-    price = models.DecimalField(
-        max_digits=8,
-        decimal_places=2,
-        verbose_name='Prezzo (€)',
-    )
-    available = models.BooleanField(
-        default=True,
-        verbose_name='Disponibile',
-        db_index=True,
-    )
-    category = models.CharField(
-        max_length=20,
-        choices=CATEGORY_CHOICES,
-        default='farmaco',
-        verbose_name='Categoria',
-        db_index=True,
-    )
-    # Campi aggiuntivi per completezza
-    sku = models.CharField(
-        max_length=50,
-        blank=True,
-        verbose_name='Codice SKU',
-        unique=True,
-        null=True,
-    )
-    requires_prescription = models.BooleanField(
-        default=False,
-        verbose_name='Richiede Ricetta',
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Data Inserimento',
-    )
-    updated_at = models.DateTimeField(
-        auto_now=True,
-        verbose_name='Ultimo Aggiornamento',
-    )
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Prodotto'
-        verbose_name_plural = 'Prodotti'
-        indexes = [
-            models.Index(fields=['category', 'available']),
-            models.Index(fields=['name', 'available']),
+class ProductQuerySet(models.QuerySet):
+    def catalogue(self) -> list[dict]:
+        """The products in the shape of shared/knowledge.json, which the engine reads."""
+        return [
+            {
+                "id": product.slug,
+                "name": {"it": product.name_it, "en": product.name_en},
+                "category": product.category,
+                "price": str(product.price),
+                "stock": product.stock,
+                "prescription": product.prescription,
+                "topics": product.topics,
+                "avoid": product.avoid,
+                "aliases": product.aliases,
+                "note": {"it": product.note_it, "en": product.note_en},
+            }
+            for product in self.filter(visible=True)
         ]
 
-    def __str__(self):
-        status_icon = '✅' if self.available else '❌'
-        return f"{status_icon} {self.name} - €{self.price}"
+
+class Product(models.Model):
+    class Category(models.TextChoices):
+        MEDICINE = "medicine", "Farmaco"
+        WELLNESS = "wellness", "Benessere"
+        DEVICE = "device", "Dispositivo"
+        CARE = "care", "Cura della pelle"
+
+    slug = models.SlugField("codice", unique=True)
+    name_it = models.CharField("nome", max_length=120)
+    name_en = models.CharField("nome in inglese", max_length=120)
+    note_it = models.CharField("a cosa serve", max_length=160, blank=True)
+    note_en = models.CharField("a cosa serve, in inglese", max_length=160, blank=True)
+    category = models.CharField("categoria", max_length=10, choices=Category)
+    price = models.DecimalField("prezzo", max_digits=8, decimal_places=2, validators=[MinValueValidator(0)])
+    stock = models.PositiveIntegerField("pezzi", default=0)
+    prescription = models.BooleanField("serve la ricetta", default=False)
+    topics = models.JSONField("disturbi", default=list, blank=True)
+    avoid = models.JSONField("da non proporre con", default=list, blank=True)
+    aliases = models.JSONField("altri nomi", default=list, blank=True)
+    position = models.PositiveSmallIntegerField("ordine", default=0)
+    visible = models.BooleanField("visibile", default=True)
+
+    objects = ProductQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["position", "name_it"]
+        verbose_name = "prodotto"
+        verbose_name_plural = "prodotti"
+
+    def __str__(self) -> str:
+        return self.name_it

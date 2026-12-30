@@ -1,30 +1,13 @@
-"""
-URL Configuration principale del progetto Farmacia Chatbot.
-Tutte le API sono organizzate sotto /api/ con namespace separati.
-"""
 from django.contrib import admin
-from django.urls import path, include
-from django.http import JsonResponse
+from django.urls import path
 
-
-def api_root(request):
-    """Endpoint radice dell'API - mostra le rotte disponibili."""
-    return JsonResponse({
-        'message': 'Farmacia AI Chatbot API',
-        'version': '1.0.0',
-        'endpoints': {
-            'chat': '/api/chat/',
-            'products': '/api/products/',
-            'whatsapp': '/api/whatsapp/',
-            'admin': '/admin/',
-        }
-    })
-
+from chatbot.views import ChatView, HealthView
+from pharmacy.views import PharmacyView, ProductListView
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/', api_root, name='api-root'),
-    path('api/chat/', include('chatbot.urls')),
-    path('api/products/', include('pharmacy.urls')),
-    path('api/whatsapp/', include('chatbot.whatsapp_urls')),
+    path("admin/", admin.site.urls),
+    path("api/chat/", ChatView.as_view(), name="chat"),
+    path("api/products/", ProductListView.as_view(), name="products"),
+    path("api/pharmacy/", PharmacyView.as_view(), name="pharmacy"),
+    path("api/health/", HealthView.as_view(), name="health"),
 ]

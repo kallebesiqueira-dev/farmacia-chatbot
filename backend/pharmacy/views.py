@@ -1,98 +1,38 @@
-"""
-Views per l'app Pharmacy.
-API per la gestione del catalogo prodotti.
-"""
-import logging
-from rest_framework import status
-from rest_framework.decorators import api_view
+from datetime import UTC, datetime
+
 from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from chatbot.engine import to_product
+from chatbot.hours import hours_block
+from chatbot.knowledge import KNOWLEDGE
 
 from .models import Product
-from .serializers import ProductSerializer, ProductListSerializer
-
-logger = logging.getLogger('pharmacy')
 
 
-@api_view(['GET'])
-def product_list(request):
-    """
-    GET /api/products/
-    
-    Lista prodotti con filtri opzionali.
-    
-    Query params:
-        ?available=true       - Solo prodotti disponibili
-        ?category=farmaco     - Filtra per categoria
-        ?search=paracetamolo  - Cerca per nome
-    """
-    queryset = Product.objects.all()
-
-    # Filtro disponibilità
-    available = request.query_params.get('available')
-    if available is not None:
-        queryset = queryset.filter(available=available.lower() == 'true')
-
-    # Filtro categoria
-    category = request.query_params.get('category')
-    if category:
-        queryset = queryset.filter(category=category)
-
-    # Ricerca per nome
-    search = request.query_params.get('search')
-    if search:
-        queryset = queryset.filter(name__icontains=search)
-
-    serializer = ProductListSerializer(queryset, many=True)
-
-    return Response({
-        'count': queryset.count(),
-        'results': serializer.data,
-    })
+def language(request) -> str:
+    return "en" if request.query_params.get("lang") == "en" else "it"
 
 
-@api_view(['GET'])
-def product_detail(request, pk):
-    """
-    GET /api/products/<id>/
-    
-    Dettaglio singolo prodotto.
-    """
-    try:
-        product = Product.objects.get(pk=pk)
-    except Product.DoesNotExist:
+class ProductListView(APIView):
+    """GET /api/products/?lang=it"""
+
+    def get(self, request) -> Response:
+        return Response([to_product(item, language(request)) for item in Product.objects.catalogue()])
+
+
+class PharmacyView(APIView):
+    """GET /api/pharmacy/?lang=it - contacts, services and whether it is open right now."""
+
+    def get(self, request) -> Response:
+        lang, pharmacy = language(request), KNOWLEDGE["pharmacy"]
         return Response(
-            {'error': 'Prodotto non trovato'},
-            status=status.HTTP_404_NOT_FOUND
+            {
+                "name": pharmacy["name"],
+                "demo": pharmacy["demo"],
+                "address": pharmacy["address"][lang],
+                "email": pharmacy["email"],
+                "services": pharmacy["services"][lang],
+                "hours": hours_block(lang, datetime.now(UTC)),
+            }
         )
-
-    serializer = ProductSerializer(product)
-    return Response(serializer.data)
-
-
-@api_view(['GET'])
-def product_search(request):
-    """
-    GET /api/products/search/?q=paracetamolo
-    
-    Ricerca avanzata prodotti.
-    """
-    query = request.query_params.get('q', '').strip()
-
-    if not query or len(query) < 2:
-        return Response(
-            {'error': 'Inserisci almeno 2 caratteri per la ricerca'},
-            status=status.HTTP_400_BAD_REQUEST
-        )
-
-    products = Product.objects.filter(
-        name__icontains=query,
-        available=True,
-    )
-
-    serializer = ProductListSerializer(products, many=True)
-
-    return Response({
-        'query': query,
-        'count': products.count(),
-        'results': serializer.data,
-    })

@@ -1,313 +1,230 @@
-# Farmacia AI Assistant
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white" alt="React">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/WhatsApp-handoff-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp">
-  <img src="https://img.shields.io/badge/license-MIT-A855F7?style=for-the-badge" alt="license">
-</p>
+<img src="docs/assets/anim/header-en.svg" alt="Farmacia AI" width="900">
 
-<p align="center"><img src="docs/screenshot.png" alt="Farmacia AI Assistant" width="820"></p>
+<img src="docs/assets/anim/typing-en.svg" alt="" width="760">
 
+<sub>🇬🇧 <a href="README.md">English</a> · 🇮🇹 <a href="README.it.md">Italiano</a></sub>
 
-Virtual pharmacy assistant with a modern web interface, Django backend, and React frontend. The project is designed to answer common symptom questions, guide users through product-related inquiries, and make it easier to continue the conversation on WhatsApp.
+**You say how you feel. It asks three safety questions, then points you to the counter, the doctor or 112.**
 
-The chatbot primarily supports Italian and English, with offline fallback behavior when the backend or AI provider is unavailable.
+[![CI](https://github.com/kallebesiqueira-dev/farmacia-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/kallebesiqueira-dev/farmacia-chatbot/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2_LTS-092E20?logo=django&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-offline-0a7a55)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-## Overview
+<img src="docs/assets/demo-en.gif" alt="Demo: a cough and a blocked nose, three questions, advice and the card with the QR code" width="900">
 
-- Pharmacy chat with automated responses for common symptoms and routine questions.
-- Basic language detection between Italian and English.
-- Optional OpenAI integration.
-- Offline mode with local responses when the API is unavailable.
-- WhatsApp link generation for follow-up support.
-- REST API for chat, history, and product catalog features.
+<sub>▶️ <a href="docs/assets/demo-en.mp4">Watch in HD (MP4)</a> · 🌐 <a href="https://famarcia-chatbot.vercel.app">Open the app</a></sub>
 
-## Screenshots
+</div>
 
-<p align="center">
-  <img src="docs/screenshot.png" alt="Farmacia AI Assistant home screen" width="900" />
-</p>
+> [!IMPORTANT]
+> This is a demo with a sample pharmacy. It makes no diagnosis, gives no doses and does not replace a doctor or a pharmacist. In an emergency call **112**.
 
-<p align="center">
-  <img src="docs/screenshot_chat.png" alt="Active conversation in Farmacia AI Assistant" width="900" />
-</p>
+<p align="center"><img src="docs/assets/anim/divider.svg" width="900" alt=""></p>
 
-## Features
+## <img src="docs/assets/icons/why.svg" height="44" align="absmiddle" alt=""> Why it is different
 
-### Smart chat
+| A usual health chatbot | Farmacia AI |
+|---|---|
+| A model writes the answer, and may invent it | Every sentence is written by people and kept in one file |
+| Starts from the product | Starts from the warning signs |
+| Treats everyone the same | Children, pregnancy and other medicines go to the pharmacist, with no products shown |
+| Sends your health to a server | The online version answers in the browser and saves nothing |
+| Ends with a text | Ends with a card the pharmacist scans at the counter |
 
-- Answers questions about headaches, fever, cough, colds, allergies, and gastric discomfort.
-- Includes safety disclaimers to reinforce that the content does not replace medical or pharmaceutical advice.
-- Stores conversation history in the backend.
+## <img src="docs/assets/icons/how.svg" height="44" align="absmiddle" alt=""> How it works
 
-### User experience
+<div align="center">
+<img src="docs/assets/uml-en.gif" alt="Animated UML: state, sequence and component diagrams" width="900">
 
-- Responsive interface with quick actions.
-- Typing indicator to simulate real-time assistance.
-- Language switcher in the interface.
-- Error banner with automatic offline fallback.
+<sub>▶️ <a href="docs/assets/uml-en.mp4">Watch the UML in HD (MP4)</a></sub>
+</div>
 
-### Catalog and support
+1. **Danger first.** Chest pain, trouble breathing, an overdose or thoughts of suicide stop everything else, at any point of the chat.
+2. **Warning signs.** Each problem has its own list, from the NHS patient pages. Two problems together merge their lists.
+3. **Who and what else.** Only a healthy adult who takes nothing else sees products, always as something to ask about.
+4. **The card.** The answers become a QR code drawn on the device. It can be shown, copied or sent on WhatsApp to a contact you pick.
 
-- API to list, search, and inspect pharmacy products.
-- Support for filters by availability, category, and product name.
-- WhatsApp link generation with a prefilled message.
+<details>
+<summary><b>State diagram</b></summary>
 
-## Stack
+```mermaid
+stateDiagram-v2
+    [*] --> Message
+    Message --> 112: danger words
+    Message --> signs: a problem
+    signs --> 112: urgent sign
+    signs --> Doctor: sign for a doctor
+    signs --> who: none
+    who --> Pharmacist: child or pregnancy
+    who --> meds: adult
+    meds --> Pharmacist: yes
+    meds --> Advice: no
+```
+</details>
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React 19 + Vite 8 |
-| Backend | Django 4.2 + Django REST Framework |
-| Database | SQLite in local development |
-| Integrations | OpenAI API and WhatsApp link sharing |
-| Styling | Plain CSS |
+<details>
+<summary><b>Sequence diagram</b></summary>
 
-## Project Architecture
+```mermaid
+sequenceDiagram
+    actor P as Person
+    participant C as Chat (React)
+    participant E as Engine
+    participant K as knowledge.json
+    P->>C: "I have a cough"
+    C->>E: reply(message, state)
+    E->>E: danger? no
+    E->>K: topics.cough
+    K-->>E: signs, advice, source
+    E-->>C: typed blocks + next state
+    C-->>P: first question
+```
+</details>
 
-```text
-famarcia_chatbot/
-|-- backend/
-|   |-- chatbot/          # chat, AI engine, history, and WhatsApp integration
-|   |-- pharmacy/         # catalog and product endpoints
-|   |-- config/           # Django settings and main routes
-|   |-- db.sqlite3        # local development database
-|   |-- manage.py
-|   `-- requirements.txt
-|-- frontend/
-|   |-- public/
-|   |-- src/
-|   |   |-- components/   # application UI
-|   |   |-- services/     # HTTP client for the API
-|   |   `-- App.jsx       # main conversation state
-|   `-- package.json
-|-- docs/
-|   |-- screenshot.png
-|   `-- screenshot_chat.png
-|-- LICENSE
-|-- README.md
-`-- SECURITY.md
+<details>
+<summary><b>Class diagram</b></summary>
+
+```mermaid
+classDiagram
+    class Request {
+        +string message
+        +string choice
+        +Lang lang
+        +State state
+    }
+    class State {
+        +string[] topics
+        +Step step
+        +Lang lang
+    }
+    class Reply {
+        +string intent
+        +Block[] blocks
+        +Option[] options
+        +State state
+    }
+    class Product {
+        +string slug
+        +decimal price
+        +int stock
+        +bool prescription
+        +string[] topics
+    }
+    class ChatMetric {
+        +string intent
+        +string language
+        +bool ai_helped
+        +int duration_ms
+    }
+    Request --> State
+    Reply --> State
+    Reply ..> Product : shows
+    ChatMetric ..> Reply : counts, no text
+```
+</details>
+
+## <img src="docs/assets/icons/features.svg" height="44" align="absmiddle" alt=""> What it does
+
+- **Understands plain words**: greeting and symptom in the same sentence, two problems at once, Italian or English
+- **Live opening status**: on the pharmacy's clock. The green cross lights up only when it is open
+- **Brand to ingredient**: type Tachipirina, find paracetamol, with price and stock
+- **Made for everyone**: large text, read aloud, dark theme, keyboard and screen reader
+- **Installable**: works offline after the first visit
+
+## <img src="docs/assets/icons/screens.svg" height="44" align="absmiddle" alt=""> Screens
+
+<img src="docs/assets/site-en.webp" alt="Website" width="900">
+
+<img src="docs/assets/app-en.webp" alt="App: warning signs, advice, card with QR, emergency and products" width="900">
+
+## <img src="docs/assets/icons/architecture.svg" height="44" align="absmiddle" alt=""> One truth, two engines
+
+```mermaid
+flowchart LR
+    K["shared/knowledge.json"] --> TS["engine.ts<br/>browser"]
+    K --> PY["engine.py<br/>Django API"]
+    C["shared/cases.json<br/>test cases"] -. tests .-> TS
+    C -. tests .-> PY
+    TS --> W["Site and app"]
+    PY --> O["Other channels"]
+    PY --> DB[("Products")]
 ```
 
-## Getting Started
+The website needs no server. Set `VITE_API_URL` and it uses the Django API, with real stock and an admin panel; if the API is down, the browser takes over.
 
-### Prerequisites
+With `OPENAI_API_KEY` and `OPENAI_MODEL` on the API, messages the rules did not understand are sent to OpenAI, which **only picks a subject from a closed list**. It never writes to the person.
 
-- Python 3.10 or later
-- Node.js 18 or later
-- npm
-- Optional OpenAI API key
+## <img src="docs/assets/icons/safety.svg" height="44" align="absmiddle" alt=""> Safety and privacy
 
-### 1. Clone the project
+No stored messages, no HTML in answers, limits on every field and request, closed by default in production. Details and how to report a problem: [SECURITY.md](SECURITY.md).
 
-```bash
-git clone https://github.com/kallebesiqueira-dev/famarcia_chatbot.git
-cd famarcia_chatbot
-```
+## <img src="docs/assets/icons/run.svg" height="44" align="absmiddle" alt=""> Run it
 
-### 2. Set up the backend
+Website only (Node 22 or later):
 
 ```bash
-cd backend
-python -m venv venv
-```
-
-On Windows:
-
-```bash
-.\venv\Scripts\activate
-```
-
-On macOS/Linux:
-
-```bash
-source venv/bin/activate
-```
-
-Install the dependencies and start the server:
-
-```bash
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver 8000
-```
-
-### 3. Set up the frontend
-
-In another terminal:
-
-```bash
-cd frontend
+git clone https://github.com/kallebesiqueira-dev/farmacia-chatbot.git
+cd farmacia-chatbot/frontend
 npm install
 npm run dev
 ```
 
-### 4. Open in the browser
+With the API too (Python 3.13), in a second terminal:
+
+```bash
+cd farmacia-chatbot/backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py seed_products
+python manage.py createsuperuser   # for the admin panel, /admin/
+python manage.py runserver
+```
+
+Then put `VITE_API_URL=http://localhost:8000` in `frontend/.env`.
+
+## <img src="docs/assets/icons/api.svg" height="44" align="absmiddle" alt=""> API
+
+| | |
+|---|---|
+| `POST /api/chat/` | One answer. The state travels with the request, so nothing is stored |
+| `GET /api/products/?lang=en` | Products, prices and stock |
+| `GET /api/pharmacy/?lang=en` | Hours, services and whether it is open now |
+| `GET /api/health/` | For the host |
+
+```bash
+curl -X POST localhost:8000/api/chat/ -H 'Content-Type: application/json' -d '{"message": "I have a cough", "lang": "en"}'
+```
+
+## <img src="docs/assets/icons/tests.svg" height="44" align="absmiddle" alt=""> Tests
+
+```bash
+cd frontend && npm run lint && npm test && npm run build
+cd backend  && ruff check . && pytest
+```
+
+The same conversations run against both engines on every pull request, plus API tests and a real start of the Docker image.
+
+## <img src="docs/assets/icons/deploy.svg" height="44" align="absmiddle" alt=""> Deploy
+
+- **Website**: Vercel, root directory `frontend`. Security headers are in `vercel.json`
+- **API**: `docker build -f backend/Dockerfile -t farmacia-ai-api .` with `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `DATABASE_URL` and `NUM_PROXIES=1` behind a proxy
+
+## <img src="docs/assets/icons/structure.svg" height="44" align="absmiddle" alt=""> Structure
 
 ```text
-http://localhost:5173
+shared/     knowledge.json, cases.json
+frontend/   src/engine  src/components  src/pages  src/lib  src/styles
+backend/    chatbot (engine, API)  pharmacy (products)  config  tests
+docs/       videos, images and animations
 ```
 
-Vite is already configured to proxy `/api` requests to `http://127.0.0.1:8000` during development.
+## <img src="docs/assets/icons/license.svg" height="44" align="absmiddle" alt=""> License and author
 
-## Useful Scripts
-
-From the project root:
-
-```bash
-npm run dev
-```
-
-Starts the frontend using the root script.
-
-```bash
-npm run dev:backend
-```
-
-Starts the backend using the Python interpreter from `backend/venv`.
-
-```bash
-npm run build
-```
-
-Builds the frontend for production.
-
-## Environment Configuration
-
-Create a `backend/.env` file if you want to override the default settings.
-
-Example:
-
-```env
-DJANGO_DEBUG=True
-DJANGO_SECRET_KEY=replace-this-key-in-production
-DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-
-WHATSAPP_NUMBER=393331234567
-
-AI_PROVIDER=mock
-OPENAI_API_KEY=
-AI_MODEL=gpt-4o-mini
-AI_MAX_TOKENS=500
-```
-
-### AI modes
-
-- `AI_PROVIDER=mock`: uses local backend responses without relying on an external provider.
-- `AI_PROVIDER=openai`: uses the OpenAI API when `OPENAI_API_KEY` is defined.
-
-If the backend fails or becomes unavailable, the frontend still replies with a local fallback to keep the experience functional.
-
-## Database and Sample Data
-
-The project uses SQLite by default in local development.
-
-To populate the catalog with sample products:
-
-```bash
-cd backend
-.\venv\Scripts\activate
-python seed_data.py
-```
-
-This creates or updates products such as pain relievers, vitamins, cosmetics, and medical devices.
-
-## API Endpoints
-
-### Chat
-
-| Method | Route | Description |
-| --- | --- | --- |
-| `POST` | `/api/chat/` | Sends a message and returns the assistant response |
-| `GET` | `/api/chat/history/` | Returns the conversation history |
-
-Example payload:
-
-```json
-{
-  "message": "Ho mal di testa",
-  "session_id": "session_123"
-}
-```
-
-### Products
-
-| Method | Route | Description |
-| --- | --- | --- |
-| `GET` | `/api/products/` | Lists products |
-| `GET` | `/api/products/search/?q=term` | Searches products |
-| `GET` | `/api/products/{id}/` | Returns product details |
-
-Supported filters for `/api/products/`:
-
-- `available=true`
-- `category=farmaco`
-- `search=paracetamolo`
-
-### WhatsApp
-
-| Method | Route | Description |
-| --- | --- | --- |
-| `POST` | `/api/whatsapp/` | Generates a WhatsApp link with a ready-to-send message |
-
-## Application Flow
-
-1. The user types a message in the frontend.
-2. React sends the request to `/api/chat/`.
-3. Django processes the text, detects the language, and generates a response.
-4. The response is stored in history and returned to the frontend.
-5. The user can continue the conversation or forward the latest reply to WhatsApp.
-
-## Security
-
-Read [SECURITY.md](SECURITY.md) before publishing the project or configuring sensitive variables in production.
-
-## 🧩 Architecture & UML
-
-> Diagrams written in [Mermaid](https://mermaid.js.org), derived from the code (schema and dependencies) and rendered natively by GitHub.
-
-### Architecture
-
-```mermaid
-flowchart LR
-    U([Customer]) --> FE[React chat UI]
-    FE -->|REST| API[Django REST Framework]
-    API --> DB[(Django ORM DB)]
-    API --> AI[OpenAI]
-    FE -->|handoff| WA[WhatsApp]
-```
-
-### Data model (ER)
-
-```mermaid
-erDiagram
-    Product {
-        string name
-        decimal price
-        datetime created_at
-    }
-    ChatLog {
-        string message
-        string response
-    }
-```
-
-
-## License
-
-This project is licensed under the [MIT](LICENSE) license.
-
----
-
-<div align="center">
-
-**Built by [Kallebe Gallo](https://github.com/kallebesiqueira-dev)** · Full-Stack AI Engineer · co-founder of [CTRL Agency](https://ctrlagency.dev)
-
-If you find this project useful, please ⭐ **star the repo** and [**follow me on GitHub**](https://github.com/kallebesiqueira-dev) for more.
-
-[Portfolio](https://kallebegallo.ctrlagency.dev) · [LinkedIn](https://www.linkedin.com/in/kallebe-gallo-a55b01211) · [Email](mailto:kallebesiqueira@gmail.com)
-
-</div>
+[MIT](LICENSE). Made by **Kallebe Gallo**, FullStack AI Engineer · [GitHub](https://github.com/kallebesiqueira-dev)

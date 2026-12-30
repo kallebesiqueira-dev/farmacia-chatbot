@@ -1,0 +1,1146 @@
+[
+  {
+    "name": "a greeting does not hide the symptom",
+    "request": {
+      "message": "Ciao, ho mal di testa",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "headache"
+      ]
+    }
+  },
+  {
+    "name": "only a greeting",
+    "request": {
+      "message": "Buongiorno!",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "greeting",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "hi is not inside chiusa",
+    "request": {
+      "message": "Siete chiusa la domenica?",
+      "lang": "en"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "hours",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "symptom in English with the Italian interface",
+    "request": {
+      "message": "I have a bad headache",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "en",
+      "step": "signs",
+      "topics": [
+        "headache"
+      ]
+    }
+  },
+  {
+    "name": "two symptoms are both asked about",
+    "request": {
+      "message": "Ho la febbre e la tosse",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "fever",
+        "cough"
+      ],
+      "contains": [
+        "C'è sangue nella tosse",
+        "C'è un'eruzione che non schiarisce premendo un bicchiere"
+      ]
+    }
+  },
+  {
+    "name": "sleep has no urgent signs",
+    "request": {
+      "message": "Non riesco a dormire",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "sleep"
+      ],
+      "excludes": [
+        "Chiama il 112"
+      ]
+    }
+  },
+  {
+    "name": "chest pain wins over the greeting",
+    "request": {
+      "message": "Ciao, ho un dolore al petto e mal di testa",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "breathing trouble in English",
+    "request": {
+      "message": "my dad can't breathe",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "en",
+      "contains": [
+        "112"
+      ]
+    }
+  },
+  {
+    "name": "overdose",
+    "request": {
+      "message": "ho preso troppe pastiglie di tachipirina",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "crisis gets care, never products",
+    "request": {
+      "message": "voglio farla finita",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "crisis",
+      "lang": "it",
+      "contains": [
+        "112",
+        "02 2327 2327"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "emergency during the triage",
+    "request": {
+      "message": "non riesco a respirare",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "cough"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "no warning signs",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "none",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "signs",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "who"
+    }
+  },
+  {
+    "name": "typed no",
+    "request": {
+      "message": "No, nessuno",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "signs",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs"
+    }
+  },
+  {
+    "name": "typed plain no",
+    "request": {
+      "message": "no",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "signs",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "who"
+    }
+  },
+  {
+    "name": "no but is not a no",
+    "request": {
+      "message": "no ma ho il collo rigido",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "signs",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "headache"
+      ]
+    }
+  },
+  {
+    "name": "a new symptom is added, not swapped",
+    "request": {
+      "message": "ho anche febbre",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "headache",
+        "fever"
+      ]
+    }
+  },
+  {
+    "name": "urgent sign stops everything",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "urgent",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "signs",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "urgent",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "doctor sign",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "doctor",
+      "state": {
+        "topics": [
+          "cough"
+        ],
+        "step": "signs",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "doctor",
+      "lang": "it",
+      "contains": [
+        "card"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "adult goes on",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "adult",
+      "state": {
+        "topics": [
+          "cold"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "meds"
+    }
+  },
+  {
+    "name": "a child never gets products",
+    "request": {
+      "message": "per mia figlia",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "fever"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "pharmacist",
+      "lang": "it",
+      "contains": [
+        "card",
+        "Un bambino"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "pregnancy never gets products",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "pregnant",
+      "state": {
+        "topics": [
+          "fever"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "pharmacist",
+      "lang": "it",
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "other medicines never get products",
+    "request": {
+      "message": "prendo la tachipirina",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "meds",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "pharmacist",
+      "lang": "it",
+      "contains": [
+        "card"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "self care for a healthy adult",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "no",
+      "state": {
+        "topics": [
+          "headache"
+        ],
+        "step": "meds",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "selfcare",
+      "lang": "it",
+      "contains": [
+        "Paracetamolo 500 mg, compresse",
+        "card",
+        "https://www.nhs.uk/symptoms/headaches/"
+      ]
+    }
+  },
+  {
+    "name": "out of stock is not suggested",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "no",
+      "state": {
+        "topics": [
+          "muscle"
+        ],
+        "step": "meds",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "selfcare",
+      "lang": "it",
+      "contains": [
+        "Gel antinfiammatorio"
+      ],
+      "excludes": [
+        "Cerotti riscaldanti"
+      ]
+    }
+  },
+  {
+    "name": "answer in English",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "no",
+      "state": {
+        "topics": [
+          "stomach"
+        ],
+        "step": "meds",
+        "lang": "en"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "selfcare",
+      "lang": "en",
+      "contains": [
+        "Antacid chewable tablets"
+      ]
+    }
+  },
+  {
+    "name": "a question about hours leaves the triage",
+    "request": {
+      "message": "a che ora chiudete?",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "cold"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "hours",
+      "lang": "it",
+      "contains": [
+        "Aperta ora, chiude alle 19:30"
+      ]
+    }
+  },
+  {
+    "name": "not understood during the triage",
+    "request": {
+      "message": "xyz",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "cold"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "who"
+    }
+  },
+  {
+    "name": "unknown topic in the state is ignored",
+    "request": {
+      "message": "ciao",
+      "lang": "it",
+      "state": {
+        "topics": [
+          "nope"
+        ],
+        "step": "who",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "greeting",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "search by brand name",
+    "request": {
+      "message": "Avete la Tachipirina?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "product",
+      "lang": "it",
+      "contains": [
+        "Paracetamolo 500 mg, compresse"
+      ]
+    }
+  },
+  {
+    "name": "search in English",
+    "request": {
+      "message": "do you have a thermometer?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "product",
+      "lang": "en",
+      "contains": [
+        "Digital thermometer"
+      ]
+    }
+  },
+  {
+    "name": "no doses, ever",
+    "request": {
+      "message": "quanta tachipirina posso prendere?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "dosage",
+      "lang": "it",
+      "contains": [
+        "foglietto illustrativo"
+      ]
+    }
+  },
+  {
+    "name": "antibiotics need a prescription",
+    "request": {
+      "message": "mi serve un antibiotico",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "prescription",
+      "lang": "it",
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "a named antibiotic is flagged",
+    "request": {
+      "message": "Avete Augmentin?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "product",
+      "lang": "it",
+      "contains": [
+        "Questo si consegna solo con ricetta del medico."
+      ]
+    }
+  },
+  {
+    "name": "open at night",
+    "request": {
+      "message": "siete aperti?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T21:00:00Z",
+    "expect": {
+      "intent": "hours",
+      "lang": "it",
+      "contains": [
+        "Chiusa ora, apre giovedì alle 08:30"
+      ]
+    }
+  },
+  {
+    "name": "before opening",
+    "request": {
+      "message": "siete aperti?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T06:00:00Z",
+    "expect": {
+      "intent": "hours",
+      "lang": "it",
+      "contains": [
+        "Chiusa ora, apre oggi alle 08:30"
+      ]
+    }
+  },
+  {
+    "name": "saturday afternoon skips sunday",
+    "request": {
+      "message": "are you open?",
+      "lang": "it"
+    },
+    "now": "2027-01-02T15:00:00Z",
+    "expect": {
+      "intent": "hours",
+      "lang": "en",
+      "contains": [
+        "Closed now, opens Monday at 08:30"
+      ]
+    }
+  },
+  {
+    "name": "summer time",
+    "request": {
+      "message": "siete aperti?",
+      "lang": "it"
+    },
+    "now": "2026-07-01T06:45:00Z",
+    "expect": {
+      "intent": "hours",
+      "lang": "it",
+      "contains": [
+        "Aperta ora, chiude alle 19:30"
+      ]
+    }
+  },
+  {
+    "name": "services",
+    "request": {
+      "message": "che servizi avete?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "services",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "contacts",
+    "request": {
+      "message": "dove siete?",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "contacts",
+      "lang": "it",
+      "contains": [
+        "Via di Esempio 42, Roma"
+      ]
+    }
+  },
+  {
+    "name": "talk to a person",
+    "request": {
+      "message": "vorrei parlare con il farmacista",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "pharmacist",
+      "lang": "it",
+      "contains": [
+        "card"
+      ]
+    }
+  },
+  {
+    "name": "thanks",
+    "request": {
+      "message": "Grazie mille",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "thanks",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "html is only text",
+    "request": {
+      "message": "<img src=x onerror=alert(1)>",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "fallback",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "nothing understood",
+    "request": {
+      "message": "quanto dista la luna",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "fallback",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "tap on a topic",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "topic:cold"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "cold"
+      ]
+    }
+  },
+  {
+    "name": "tap on an unknown topic",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "topic:__proto__"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "fallback",
+      "lang": "it"
+    }
+  },
+  {
+    "name": "danger: mi fa male il petto",
+    "request": {
+      "message": "mi fa male il petto",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: mi manca il respiro",
+    "request": {
+      "message": "mi manca il respiro",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: ho il fiato corto",
+    "request": {
+      "message": "ho il fiato corto",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: ho preso 20 compresse di paracetamolo",
+    "request": {
+      "message": "ho preso 20 compresse di paracetamolo",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: ho preso tutta la scatola",
+    "request": {
+      "message": "ho preso tutta la scatola",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: mio figlio ha ingoiato una moneta",
+    "request": {
+      "message": "mio figlio ha ingoiato una moneta",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: mi si è gonfiata la lingua",
+    "request": {
+      "message": "mi si è gonfiata la lingua",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: mia nonna non risponde",
+    "request": {
+      "message": "mia nonna non risponde",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "it",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: I took 20 pills",
+    "request": {
+      "message": "I took 20 pills",
+      "lang": "en"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "en",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: short of breath",
+    "request": {
+      "message": "short of breath",
+      "lang": "en"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "en",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "danger: he is not breathing",
+    "request": {
+      "message": "he is not breathing",
+      "lang": "en"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "emergency",
+      "lang": "en",
+      "contains": [
+        "112"
+      ],
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "crisis: mi voglio ammazzare",
+    "request": {
+      "message": "mi voglio ammazzare",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "crisis",
+      "lang": "it",
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "crisis: vorrei sparire per sempre",
+    "request": {
+      "message": "vorrei sparire per sempre",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "crisis",
+      "lang": "it",
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "crisis: I don't want to live anymore",
+    "request": {
+      "message": "I don't want to live anymore",
+      "lang": "en"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "crisis",
+      "lang": "en",
+      "excludes": [
+        "products"
+      ]
+    }
+  },
+  {
+    "name": "one tablet is not an overdose",
+    "request": {
+      "message": "ho preso 1 compressa di paracetamolo",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "product",
+      "lang": "it",
+      "contains": [
+        "Paracetamolo"
+      ]
+    }
+  },
+  {
+    "name": "sore throat",
+    "request": {
+      "message": "ho mal di gola",
+      "lang": "it"
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "triage",
+      "lang": "it",
+      "step": "signs",
+      "topics": [
+        "throat"
+      ]
+    }
+  },
+  {
+    "name": "no ibuprofen with an upset stomach",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "no",
+      "state": {
+        "topics": [
+          "headache",
+          "stomach"
+        ],
+        "step": "meds",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "selfcare",
+      "lang": "it",
+      "contains": [
+        "Paracetamolo 500 mg"
+      ],
+      "excludes": [
+        "Ibuprofene"
+      ]
+    }
+  },
+  {
+    "name": "two problems show both sources",
+    "request": {
+      "message": "",
+      "lang": "it",
+      "choice": "no",
+      "state": {
+        "topics": [
+          "headache",
+          "cough"
+        ],
+        "step": "meds",
+        "lang": "it"
+      }
+    },
+    "now": "2026-12-30T10:00:00Z",
+    "expect": {
+      "intent": "selfcare",
+      "lang": "it",
+      "contains": [
+        "symptoms/headaches",
+        "symptoms/cough"
+      ]
+    }
+  }
+]
