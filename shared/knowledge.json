@@ -1,0 +1,1662 @@
+{
+  "version": 1,
+  "pharmacy": {
+    "name": "Farmacia Demo",
+    "demo": true,
+    "timezone": "Europe/Rome",
+    "address": {
+      "it": "Via di Esempio 42, Roma",
+      "en": "Via di Esempio 42, Rome"
+    },
+    "phone": "",
+    "email": "ciao@farmacia.example",
+    "whatsapp": "",
+    "hours": [
+      [],
+      [
+        [
+          "08:30",
+          "19:30"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "19:30"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "19:30"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "19:30"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "19:30"
+        ]
+      ],
+      [
+        [
+          "08:30",
+          "13:00"
+        ]
+      ]
+    ],
+    "services": {
+      "it": [
+        "Misurazione della pressione",
+        "Vaccinazioni su prenotazione",
+        "Prenotazione visite (CUP)",
+        "Consulenza sulla pelle",
+        "Autoanalisi del sangue"
+      ],
+      "en": [
+        "Blood pressure checks",
+        "Vaccinations by appointment",
+        "Specialist visit booking",
+        "Skin care advice",
+        "Self-test blood analysis"
+      ]
+    }
+  },
+  "crisis": {
+    "keywords": [
+      "suicid*",
+      "uccidermi",
+      "ammazzarmi",
+      "ammazzarsi",
+      "uccidersi",
+      "mi ~ ammazzare",
+      "mi ~ uccidere",
+      "mi ammazzo",
+      "mi uccido",
+      "sparire per sempre",
+      "stanco di vivere",
+      "stanca di vivere",
+      "vivere non ha senso",
+      "farla finita",
+      "togliermi la vita",
+      "non voglio piu vivere",
+      "voglio morire",
+      "farmi del male",
+      "autolesion*",
+      "kill myself",
+      "end my life",
+      "take my own life",
+      "better off dead",
+      "don t want to live",
+      "no reason to live",
+      "kill himself",
+      "kill herself",
+      "want to die",
+      "hurt myself",
+      "self harm*",
+      "suicidal"
+    ],
+    "title": {
+      "it": "Mi dispiace che tu stia così male",
+      "en": "I'm sorry you're feeling this bad"
+    },
+    "text": {
+      "it": "Non devi affrontarlo da solo. Se sei in pericolo adesso, chiama il 112. Se vuoi parlare con qualcuno, Telefono Amico Italia ascolta in modo anonimo, a qualsiasi ora.",
+      "en": "You don't have to face this alone. If you are in danger right now, call 112. If you want to talk to someone, Telefono Amico Italia listens anonymously, at any hour."
+    },
+    "calls": [
+      {
+        "label": "112",
+        "number": "112"
+      },
+      {
+        "label": "Telefono Amico 02 2327 2327",
+        "number": "+390223272327"
+      }
+    ]
+  },
+  "emergency": {
+    "keywords": [
+      "dolor* ~ petto",
+      "dolor* ~ torace",
+      "mal* ~ petto",
+      "fitt* ~ petto",
+      "petto ~ mal*",
+      "petto ~ dolor*",
+      "oppression* ~ petto",
+      "peso sul petto",
+      "bruciore al petto",
+      "manca* ~ respiro",
+      "mancanza di respiro",
+      "fiato corto",
+      "senza fiato",
+      "respir* mal*",
+      "respir* a fatica",
+      "affanno",
+      "non risponde",
+      "non si riprende",
+      "svien*",
+      "perde conoscenza",
+      "tutta la scatola",
+      "intera scatola",
+      "tutta la confezione",
+      "intera confezione",
+      "preso # compresse",
+      "preso # pastiglie",
+      "preso # pillole",
+      "ingoiat*",
+      "inghiottit*",
+      "gonfi* ~ gola",
+      "gonfi* ~ lingua",
+      "gonfi* ~ labbra",
+      "gonfi* ~ viso",
+      "gonfi* ~ faccia",
+      "gonfi* ~ labbro",
+      "sanguin* tanto",
+      "non smette di sanguinare",
+      "perde ~ sangue",
+      "paralis*",
+      "non muove ~ braccio",
+      "non sento ~ braccio",
+      "non respir*",
+      "non riesco a respirare",
+      "non riesce a respirare",
+      "fatica a respirare",
+      "difficolta a respirare",
+      "difficolta respiratori*",
+      "soffoc*",
+      "svenut*",
+      "perso conoscenza",
+      "non si sveglia",
+      "incosciente",
+      "convulsion*",
+      "infarto",
+      "ictus",
+      "bocca storta",
+      "faccia storta",
+      "non riesce a parlare",
+      "overdose",
+      "sovradosaggio",
+      "avvelen*",
+      "ho preso troppe",
+      "ha preso troppe",
+      "ho preso troppo",
+      "ha preso troppo",
+      "ha ingerito",
+      "ho ingerito",
+      "ha bevuto detersivo",
+      "candeggina",
+      "gola gonfia",
+      "lingua gonfia",
+      "labbra gonfie",
+      "viso gonfio",
+      "shock anafilattico",
+      "anafila*",
+      "sangue nel vomito",
+      "vomito sangue",
+      "emorragia",
+      "sanguina molto",
+      "chest pain*",
+      "pain* ~ chest",
+      "chest ~ hurt*",
+      "chest ~ tight*",
+      "tight* ~ chest",
+      "chest pressure",
+      "pressure ~ chest",
+      "short of breath",
+      "shortness of breath",
+      "out of breath",
+      "not breathing",
+      "catch my breath",
+      "faint*",
+      "unresponsive",
+      "not responding",
+      "whole box",
+      "whole pack",
+      "whole bottle",
+      "took # pills",
+      "took # tablets",
+      "taken # pills",
+      "taken # tablets",
+      "swallowed",
+      "swell* ~ throat",
+      "swell* ~ tongue",
+      "swell* ~ face",
+      "swell* ~ lips",
+      "won t stop bleeding",
+      "bleeding a lot",
+      "paralys*",
+      "can t move ~ arm",
+      "can t breathe",
+      "cannot breathe",
+      "trouble breathing",
+      "difficulty breathing",
+      "hard to breathe",
+      "choking",
+      "unconscious",
+      "passed out",
+      "won t wake up",
+      "seizure*",
+      "heart attack",
+      "stroke",
+      "face drooping",
+      "slurred speech",
+      "took too many",
+      "taken too many",
+      "took too much",
+      "poison*",
+      "swallowed bleach",
+      "throat swelling",
+      "swollen tongue",
+      "swollen throat",
+      "swollen lips",
+      "anaphyla*",
+      "vomiting blood",
+      "coughing blood",
+      "bleeding heavily",
+      "severe bleeding"
+    ],
+    "title": {
+      "it": "Potrebbe essere un'emergenza",
+      "en": "This could be an emergency"
+    },
+    "text": {
+      "it": "Chiama subito il 112. Non aspettare una risposta qui e non metterti alla guida. Se hai preso un farmaco o una sostanza, tieni la confezione a portata di mano.",
+      "en": "Call 112 now. Don't wait for an answer here and don't drive yourself. If you took a medicine or a substance, keep the package at hand."
+    },
+    "calls": [
+      {
+        "label": "112",
+        "number": "112"
+      }
+    ]
+  },
+  "prescription": {
+    "keywords": [
+      "antibiotic*",
+      "ricetta",
+      "prescription*"
+    ],
+    "text": {
+      "it": "Gli antibiotici e altri farmaci si consegnano solo con ricetta del medico. Se hai già la ricetta, portala in farmacia. Se pensi di averne bisogno, parlane prima con il medico.",
+      "en": "Antibiotics and some other medicines need a doctor's prescription. If you already have one, bring it to the pharmacy. If you think you need one, talk to your doctor first."
+    }
+  },
+  "dosage": {
+    "keywords": [
+      "dose",
+      "dosi",
+      "dosaggio",
+      "quante compresse",
+      "quanta ne",
+      "quante ne",
+      "quanto ne",
+      "ogni quante ore",
+      "posso prendere",
+      "posso dare",
+      "insieme a",
+      "interazion*",
+      "dosage",
+      "how many",
+      "how much can i",
+      "can i take",
+      "can i give",
+      "together with",
+      "interact*"
+    ],
+    "text": {
+      "it": "Dosi e abbinamenti non li do io: dipendono da età, peso, altri farmaci e malattie. Li trovi nel foglietto illustrativo, e il farmacista te li conferma in un minuto.",
+      "en": "I don't give doses or say what can be combined: it depends on age, weight, other medicines and conditions. The leaflet has them, and the pharmacist can confirm in a minute."
+    }
+  },
+  "topics": {
+    "headache": {
+      "icon": "brain",
+      "label": {
+        "it": "Mal di testa",
+        "en": "Headache"
+      },
+      "keywords": [
+        "mal di testa",
+        "male alla testa",
+        "fa male la testa",
+        "dolore alla testa",
+        "cefalea",
+        "emicrania*",
+        "headache*",
+        "head ache",
+        "head hurts",
+        "migraine*"
+      ],
+      "urgent": {
+        "it": [
+          "È arrivato all'improvviso ed è fortissimo",
+          "C'è febbre alta con collo rigido",
+          "È iniziato dopo un colpo alla testa",
+          "C'è confusione, vista alterata, debolezza o difficoltà a parlare"
+        ],
+        "en": [
+          "It came on suddenly and is extremely painful",
+          "There is a high fever with a stiff neck",
+          "It started after a blow to the head",
+          "There is confusion, blurred vision, weakness or trouble speaking"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "Continua a tornare",
+          "Peggiora o non passa con le cure abituali"
+        ],
+        "en": [
+          "It keeps coming back",
+          "It is getting worse or not improving with the usual remedies"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Bere acqua a sufficienza",
+          "Riposare in un ambiente tranquillo",
+          "Fare una pausa dagli schermi",
+          "Evitare l'alcol"
+        ],
+        "en": [
+          "Drink enough water",
+          "Rest somewhere quiet",
+          "Take a break from screens",
+          "Avoid alcohol"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/symptoms/headaches/"
+      ]
+    },
+    "fever": {
+      "icon": "thermometer",
+      "label": {
+        "it": "Febbre",
+        "en": "Fever"
+      },
+      "keywords": [
+        "febbre",
+        "febbricitante",
+        "temperatura alta",
+        "febbriciattola",
+        "fever",
+        "feverish",
+        "high temperature"
+      ],
+      "urgent": {
+        "it": [
+          "C'è collo rigido, confusione o forte sonnolenza",
+          "C'è difficoltà a respirare",
+          "C'è un'eruzione che non schiarisce premendo un bicchiere"
+        ],
+        "en": [
+          "There is a stiff neck, confusion or unusual drowsiness",
+          "There is trouble breathing",
+          "There is a rash that does not fade when a glass is pressed on it"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "Non migliora o peggiora nonostante le cure a casa",
+          "Le difese immunitarie sono basse"
+        ],
+        "en": [
+          "It is not improving, or getting worse, with care at home",
+          "The immune system is weakened"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Bere spesso",
+          "Riposare",
+          "Vestirsi leggeri e tenere la stanza fresca"
+        ],
+        "en": [
+          "Drink often",
+          "Rest",
+          "Wear light clothes and keep the room cool"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/symptoms/fever-in-adults/",
+        "https://www.nhs.uk/conditions/meningitis/"
+      ]
+    },
+    "cough": {
+      "icon": "wind",
+      "label": {
+        "it": "Tosse",
+        "en": "Cough"
+      },
+      "keywords": [
+        "tosse",
+        "tossire",
+        "catarro",
+        "cough*",
+        "phlegm"
+      ],
+      "urgent": {
+        "it": [
+          "C'è difficoltà a respirare",
+          "C'è dolore al petto",
+          "C'è sangue nella tosse"
+        ],
+        "en": [
+          "It is hard to breathe",
+          "There is chest pain",
+          "There is blood when coughing"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "La tosse dura da più di 3 settimane",
+          "C'è un calo di peso senza motivo"
+        ],
+        "en": [
+          "The cough has lasted more than 3 weeks",
+          "There is weight loss for no reason"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Riposare",
+          "Bere molto",
+          "Provare una bevanda calda con miele e limone (il miele mai sotto l'anno di età)"
+        ],
+        "en": [
+          "Rest",
+          "Drink plenty of fluids",
+          "Try a hot drink with honey and lemon (never honey under 1 year of age)"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/symptoms/cough/"
+      ]
+    },
+    "cold": {
+      "icon": "snowflake",
+      "label": {
+        "it": "Raffreddore",
+        "en": "Cold"
+      },
+      "keywords": [
+        "raffreddore",
+        "raffreddat*",
+        "naso chiuso",
+        "naso che cola",
+        "starnut*",
+        "a cold",
+        "common cold",
+        "have cold",
+        "stuffy nose",
+        "blocked nose",
+        "runny nose",
+        "sneez*"
+      ],
+      "urgent": {
+        "it": [
+          "C'è difficoltà a respirare",
+          "C'è dolore al petto"
+        ],
+        "en": [
+          "It is hard to breathe",
+          "There is chest pain"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "Il raffreddore dura da più di 10 giorni",
+          "Peggiora, o la febbre è molto alta o dura più di 3 giorni"
+        ],
+        "en": [
+          "The cold has lasted more than 10 days",
+          "It gets worse, or the temperature is very high or lasts more than 3 days"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Riposare e stare al caldo",
+          "Bere molto",
+          "Lavare spesso le mani"
+        ],
+        "en": [
+          "Rest and keep warm",
+          "Drink plenty of fluids",
+          "Wash your hands often"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/conditions/common-cold/"
+      ]
+    },
+    "throat": {
+      "icon": "mic",
+      "label": {
+        "it": "Mal di gola",
+        "en": "Sore throat"
+      },
+      "keywords": [
+        "mal di gola",
+        "male alla gola",
+        "male ~ gola",
+        "gola ~ male",
+        "gola infiammata",
+        "gola secca",
+        "gola",
+        "sore throat",
+        "throat ~ hurts",
+        "throat"
+      ],
+      "urgent": {
+        "it": [
+          "Non riesce a deglutire o perde saliva",
+          "C'è difficoltà a respirare o un suono acuto quando respira",
+          "I sintomi sono forti e peggiorano in fretta"
+        ],
+        "en": [
+          "Can't swallow, or is drooling",
+          "It is hard to breathe, or breathing makes a high-pitched sound",
+          "Symptoms are severe and getting worse quickly"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "Il mal di gola non migliora dopo una settimana o torna spesso",
+          "La febbre è molto alta",
+          "Le difese immunitarie sono basse"
+        ],
+        "en": [
+          "The sore throat has not improved after a week, or keeps coming back",
+          "The temperature is very high",
+          "The immune system is weakened"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Bere molta acqua",
+          "Mangiare cibi freschi o morbidi",
+          "Fare gargarismi con acqua tiepida e sale, senza ingoiarla",
+          "Evitare il fumo"
+        ],
+        "en": [
+          "Drink plenty of water",
+          "Eat cool or soft foods",
+          "Gargle with warm salt water, without swallowing it",
+          "Avoid smoke"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/symptoms/sore-throat/"
+      ]
+    },
+    "stomach": {
+      "icon": "flame",
+      "label": {
+        "it": "Mal di stomaco",
+        "en": "Upset stomach"
+      },
+      "keywords": [
+        "mal di stomaco",
+        "male lo stomaco",
+        "male allo stomaco",
+        "stomaco",
+        "bruciore",
+        "acidita",
+        "reflusso",
+        "indigestione",
+        "digestione",
+        "stomach*",
+        "heartburn",
+        "indigestion",
+        "acid reflux"
+      ],
+      "urgent": {
+        "it": [
+          "Il dolore è improvviso o molto forte",
+          "C'è sangue nel vomito, o feci nere o con sangue",
+          "C'è dolore al petto o difficoltà a respirare"
+        ],
+        "en": [
+          "The pain is sudden or very severe",
+          "There is blood in vomit, or black or bloody stools",
+          "There is chest pain or trouble breathing"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "Continua a tornare",
+          "C'è un calo di peso o difficoltà a deglutire"
+        ],
+        "en": [
+          "It keeps coming back",
+          "There is weight loss or trouble swallowing"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Mangiare porzioni più piccole",
+          "Evitare alcol, fritti e cibi piccanti",
+          "Non sdraiarsi subito dopo mangiato"
+        ],
+        "en": [
+          "Eat smaller meals",
+          "Avoid alcohol, fried and spicy food",
+          "Don't lie down right after eating"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/conditions/indigestion/",
+        "https://www.nhs.uk/symptoms/stomach-ache/"
+      ]
+    },
+    "allergy": {
+      "icon": "flower",
+      "label": {
+        "it": "Allergia",
+        "en": "Allergy"
+      },
+      "keywords": [
+        "allergi*",
+        "polline",
+        "starnuti allergici",
+        "prurito",
+        "occhi rossi",
+        "allerg*",
+        "hay fever",
+        "pollen",
+        "itch*",
+        "red eyes"
+      ],
+      "urgent": {
+        "it": [
+          "Labbra, viso, lingua o gola si gonfiano",
+          "C'è difficoltà a respirare o a deglutire",
+          "C'è svenimento o forte confusione"
+        ],
+        "en": [
+          "Lips, face, tongue or throat are swelling",
+          "It is hard to breathe or swallow",
+          "There is fainting or severe confusion"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "I sintomi non passano",
+          "È la prima reazione a un farmaco o a un cibo"
+        ],
+        "en": [
+          "The symptoms don't go away",
+          "It is a first reaction to a medicine or a food"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Evitare la causa, quando si conosce",
+          "Cambiarsi e lavarsi dopo essere stati all'aperto",
+          "Tenere chiuse le finestre quando c'è molto polline"
+        ],
+        "en": [
+          "Avoid the trigger when you know it",
+          "Change clothes and shower after being outdoors",
+          "Keep windows closed when pollen is high"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/conditions/allergies/"
+      ]
+    },
+    "muscle": {
+      "icon": "activity",
+      "label": {
+        "it": "Dolori muscolari e mal di schiena",
+        "en": "Muscle and back pain"
+      },
+      "keywords": [
+        "mal di schiena",
+        "male la schiena",
+        "schiena",
+        "dolor* muscolar*",
+        "muscol*",
+        "contrattura",
+        "torcicollo",
+        "back pain",
+        "back hurts",
+        "backache",
+        "muscle*",
+        "sore muscles",
+        "stiff neck pain"
+      ],
+      "urgent": {
+        "it": [
+          "Entrambe le gambe sono deboli o insensibili",
+          "C'è perdita di controllo di urina o feci",
+          "È iniziato dopo un incidente grave",
+          "C'è dolore al petto"
+        ],
+        "en": [
+          "Both legs feel weak or numb",
+          "There is loss of bladder or bowel control",
+          "It started after a serious accident",
+          "There is chest pain"
+        ]
+      },
+      "doctor": {
+        "it": [
+          "Il dolore non migliora dopo qualche settimana",
+          "Impedisce le attività di tutti i giorni"
+        ],
+        "en": [
+          "The pain does not improve after a few weeks",
+          "It stops everyday activities"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Continuare a muoversi, senza sforzi",
+          "Evitare di restare a letto a lungo",
+          "Provare il calore sulla zona"
+        ],
+        "en": [
+          "Keep moving gently",
+          "Avoid long bed rest",
+          "Try heat on the area"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/conditions/back-pain/"
+      ]
+    },
+    "sleep": {
+      "icon": "moon",
+      "label": {
+        "it": "Difficoltà a dormire",
+        "en": "Trouble sleeping"
+      },
+      "keywords": [
+        "insonnia",
+        "non riesco a dormire",
+        "non dormo",
+        "dormire",
+        "sonno",
+        "insomnia",
+        "sleep",
+        "can t sleep",
+        "sleeping",
+        "sleepless"
+      ],
+      "urgent": {
+        "it": [],
+        "en": []
+      },
+      "doctor": {
+        "it": [
+          "L'insonnia dura da mesi",
+          "Rende difficile affrontare la giornata"
+        ],
+        "en": [
+          "The trouble sleeping has lasted for months",
+          "It makes daily life hard to cope with"
+        ]
+      },
+      "tips": {
+        "it": [
+          "Andare a letto solo quando viene sonno e alzarsi sempre alla stessa ora",
+          "Evitare caffè, alcol e nicotina la sera",
+          "Spegnere gli schermi un'ora prima",
+          "Tenere la stanza buia e fresca"
+        ],
+        "en": [
+          "Go to bed only when sleepy and get up at the same time",
+          "Avoid coffee, alcohol and nicotine in the evening",
+          "Switch screens off an hour before bed",
+          "Keep the room dark and cool"
+        ]
+      },
+      "sources": [
+        "https://www.nhs.uk/conditions/insomnia/"
+      ]
+    }
+  },
+  "intents": {
+    "hours": [
+      "orari*",
+      "aprite",
+      "aperti",
+      "aperta",
+      "aperto",
+      "chiudete",
+      "chiusi",
+      "chiusa",
+      "a che ora",
+      "hours",
+      "open",
+      "opening",
+      "close",
+      "closed",
+      "closing"
+    ],
+    "contacts": [
+      "contatti",
+      "contattar*",
+      "telefono",
+      "numero",
+      "indirizzo",
+      "dove siete",
+      "dove vi trovate",
+      "dove si trova",
+      "email",
+      "contact*",
+      "phone",
+      "address",
+      "where are you",
+      "location"
+    ],
+    "services": [
+      "appuntamento",
+      "appointment",
+      "servizi",
+      "servizio",
+      "cosa fate",
+      "vaccin*",
+      "prenotar*",
+      "prenotazione",
+      "cup",
+      "services",
+      "what do you offer",
+      "booking",
+      "book"
+    ],
+    "products": [
+      "disponibil*",
+      "prodott*",
+      "avete",
+      "catalogo",
+      "prezzo",
+      "quanto costa",
+      "vendete",
+      "product*",
+      "availab*",
+      "in stock",
+      "do you have",
+      "catalogue",
+      "price",
+      "how much"
+    ],
+    "pharmacist": [
+      "farmacista",
+      "parlare con",
+      "operatore",
+      "persona",
+      "pharmacist",
+      "talk to someone",
+      "human"
+    ],
+    "thanks": [
+      "grazie",
+      "ti ringrazio",
+      "thanks",
+      "thank you",
+      "thx"
+    ],
+    "greeting": [
+      "ciao",
+      "buongiorno",
+      "buonasera",
+      "salve",
+      "hello",
+      "hi",
+      "hey",
+      "good morning",
+      "good evening",
+      "good afternoon"
+    ]
+  },
+  "words": {
+    "it": [
+      "il",
+      "lo",
+      "la",
+      "le",
+      "gli",
+      "un",
+      "una",
+      "ho",
+      "hai",
+      "ha",
+      "sono",
+      "mi",
+      "ti",
+      "ci",
+      "che",
+      "per",
+      "con",
+      "del",
+      "della",
+      "non",
+      "cosa",
+      "ora",
+      "aprite",
+      "fa",
+      "anche",
+      "quanto",
+      "quanta",
+      "dove",
+      "quando",
+      "quali",
+      "vorrei",
+      "posso",
+      "potete",
+      "avete",
+      "male",
+      "mal",
+      "di",
+      "ciao",
+      "buongiorno",
+      "buonasera",
+      "salve",
+      "grazie",
+      "si",
+      "mio",
+      "mia",
+      "figlio",
+      "figlia",
+      "orari",
+      "febbre",
+      "tosse"
+    ],
+    "en": [
+      "the",
+      "is",
+      "are",
+      "my",
+      "hurts",
+      "any",
+      "get",
+      "much",
+      "many",
+      "you",
+      "your",
+      "do",
+      "does",
+      "what",
+      "when",
+      "where",
+      "how",
+      "have",
+      "has",
+      "need",
+      "want",
+      "would",
+      "could",
+      "can",
+      "for",
+      "with",
+      "of",
+      "hello",
+      "hi",
+      "hey",
+      "thanks",
+      "thank",
+      "yes",
+      "son",
+      "daughter",
+      "hours",
+      "open",
+      "headache",
+      "fever",
+      "cough",
+      "pain",
+      "help"
+    ]
+  },
+  "answers": {
+    "no": [
+      "no",
+      "no grazie",
+      "nessuno",
+      "nessuna",
+      "nessuno di questi",
+      "niente",
+      "non prendo niente",
+      "non prendo farmaci",
+      "nessun farmaco",
+      "none",
+      "none of these",
+      "nope",
+      "nothing",
+      "no thanks",
+      "i don t take anything",
+      "no medicines"
+    ],
+    "yes": [
+      "si",
+      "certo",
+      "yes",
+      "yeah",
+      "yep",
+      "prendo",
+      "prende",
+      "allerg*",
+      "diabet*",
+      "pressione",
+      "cuore",
+      "cronic*",
+      "tiroide",
+      "anticoagulant*",
+      "i take",
+      "takes",
+      "taking",
+      "blood pressure",
+      "heart",
+      "thyroid",
+      "chronic"
+    ],
+    "adult": [
+      "adult*",
+      "per me",
+      "me",
+      "io",
+      "for me",
+      "myself"
+    ],
+    "child": [
+      "bambin*",
+      "figli*",
+      "neonat*",
+      "child*",
+      "kid*",
+      "baby",
+      "son",
+      "daughter",
+      "toddler"
+    ],
+    "pregnant": [
+      "incinta",
+      "gravidanza",
+      "allatt*",
+      "pregnan*",
+      "breastfeed*"
+    ]
+  },
+  "options": {
+    "urgent": {
+      "it": "Sì, un segnale urgente",
+      "en": "Yes, an urgent sign"
+    },
+    "doctor": {
+      "it": "Sì, uno da medico",
+      "en": "Yes, one for a doctor"
+    },
+    "none": {
+      "it": "Nessuno",
+      "en": "None of these"
+    },
+    "adult": {
+      "it": "Un adulto",
+      "en": "An adult"
+    },
+    "child": {
+      "it": "Un bambino",
+      "en": "A child"
+    },
+    "pregnant": {
+      "it": "Gravidanza o allattamento",
+      "en": "Pregnant or breastfeeding"
+    },
+    "yes": {
+      "it": "Sì",
+      "en": "Yes"
+    },
+    "no": {
+      "it": "No",
+      "en": "No"
+    },
+    "pharmacist": {
+      "it": "Farmacista",
+      "en": "Pharmacist"
+    },
+    "hours": {
+      "it": "Orari",
+      "en": "Opening hours"
+    },
+    "products": {
+      "it": "Prodotti",
+      "en": "Products"
+    },
+    "services": {
+      "it": "Servizi",
+      "en": "Services"
+    }
+  },
+  "text": {
+    "greeting": {
+      "it": "Ciao! Dimmi cosa senti o cosa cerchi. Prima ti faccio tre domande, poi ti oriento.",
+      "en": "Hi! Tell me how you feel or what you need. I ask three questions first, then I point you the right way."
+    },
+    "thanks": {
+      "it": "Di niente. Se qualcosa cambia o peggiora, chiedi al farmacista o al medico.",
+      "en": "You're welcome. If anything changes or gets worse, ask the pharmacist or a doctor."
+    },
+    "fallback": {
+      "it": "Non sono sicuro di aver capito, e sulla salute non tiro a indovinare. Prova a dirlo in altre parole, oppure parla con il farmacista. Se stai molto male, chiama il 112.",
+      "en": "I'm not sure I understood, and I don't guess about health. Try other words, or talk to the pharmacist. If you feel very unwell, call 112."
+    },
+    "again": {
+      "it": "Per andare avanti scegli una delle risposte qui sotto.",
+      "en": "To go on, choose one of the answers below."
+    },
+    "askSigns": {
+      "it": "Prima la sicurezza. C'è uno di questi segnali?",
+      "en": "Safety first. Is there any of these signs?"
+    },
+    "urgentGroup": {
+      "it": "Chiama il 112",
+      "en": "Call 112"
+    },
+    "doctorGroup": {
+      "it": "Vai dal medico",
+      "en": "See a doctor"
+    },
+    "askWho": {
+      "it": "Per chi è?",
+      "en": "Who is it for?"
+    },
+    "askMeds": {
+      "it": "Prende altri farmaci, ha allergie o malattie croniche?",
+      "en": "Any other medicines, allergies or long-term conditions?"
+    },
+    "urgentTitle": {
+      "it": "Serve aiuto adesso",
+      "en": "Get help now"
+    },
+    "urgentText": {
+      "it": "Con questo segnale non aspettare: chiama il 112. Non prendere altri farmaci nel frattempo, se non te lo dice chi risponde.",
+      "en": "With this sign, don't wait: call 112. Don't take other medicines in the meantime unless the operator tells you to."
+    },
+    "doctorTitle": {
+      "it": "Meglio sentire il medico",
+      "en": "Better to see a doctor"
+    },
+    "doctorText": {
+      "it": "Con questo segnale serve una visita. Il farmacista può aiutarti a capire quanto è urgente.",
+      "en": "This sign needs a check-up. The pharmacist can help you understand how urgent it is."
+    },
+    "pharmacistTitle": {
+      "it": "Qui decide il farmacista",
+      "en": "The pharmacist decides here"
+    },
+    "pharmacistText": {
+      "it": "Bambini, gravidanza, allattamento, altri farmaci e malattie croniche cambiano tutto. Per questo non ti mostro prodotti: porta la scheda al banco.",
+      "en": "Children, pregnancy, breastfeeding, other medicines and long-term conditions change everything. That's why I'm not showing products: take the card to the counter."
+    },
+    "selfcareText": {
+      "it": "Nessun segnale di allarme tra quelli che ti ho chiesto. Di solito aiuta:",
+      "en": "None of the warning signs I asked about. This usually helps:"
+    },
+    "productsTitle": {
+      "it": "Da chiedere al banco",
+      "en": "Ask at the counter"
+    },
+    "productsNote": {
+      "it": "Non sono una prescrizione. Chiedi conferma al farmacista e leggi il foglietto illustrativo.",
+      "en": "Not a prescription. Check with the pharmacist and read the leaflet."
+    },
+    "tipsTitle": {
+      "it": "Cosa puoi fare",
+      "en": "What you can do"
+    },
+    "productFound": {
+      "it": "Ecco cosa ho trovato:",
+      "en": "Here is what I found:"
+    },
+    "productsAsk": {
+      "it": "Che prodotto cerchi? Scrivi il nome, per esempio termometro.",
+      "en": "Which product are you looking for? Type the name, for example thermometer."
+    },
+    "rxNote": {
+      "it": "Questo si consegna solo con ricetta del medico.",
+      "en": "This one needs a doctor's prescription."
+    },
+    "servicesTitle": {
+      "it": "I servizi",
+      "en": "Services"
+    },
+    "contactsText": {
+      "it": "Questa è una farmacia di esempio, quindi i recapiti non sono veri.",
+      "en": "This is a sample pharmacy, so these details are not real."
+    },
+    "pharmacistCall": {
+      "it": "Preparo una scheda da mostrare al banco. Se mi dici cosa senti, la completo.",
+      "en": "I can prepare a card to show at the counter. Tell me how you feel and I'll fill it in."
+    },
+    "hoursTitle": {
+      "it": "Orari",
+      "en": "Opening hours"
+    },
+    "openUntil": {
+      "it": "Aperta ora, chiude alle {time}",
+      "en": "Open now, closes at {time}"
+    },
+    "opensToday": {
+      "it": "Chiusa ora, apre oggi alle {time}",
+      "en": "Closed now, opens today at {time}"
+    },
+    "opensOn": {
+      "it": "Chiusa ora, apre {day} alle {time}",
+      "en": "Closed now, opens {day} at {time}"
+    },
+    "cardTitle": {
+      "it": "Scheda per il farmacista",
+      "en": "Card for the pharmacist"
+    },
+    "cardProblem": {
+      "it": "Disturbo",
+      "en": "Problem"
+    },
+    "cardWho": {
+      "it": "Per chi",
+      "en": "For"
+    },
+    "cardMeds": {
+      "it": "Altri farmaci, allergie o malattie",
+      "en": "Other medicines, allergies or conditions"
+    },
+    "cardSigns": {
+      "it": "Segnali di allarme",
+      "en": "Warning signs"
+    },
+    "cardAlso": {
+      "it": "Altro",
+      "en": "Also"
+    },
+    "notCovered": {
+      "it": "Da chiedere al banco",
+      "en": "Ask at the counter"
+    },
+    "hoursNote": {
+      "it": "Nei giorni festivi gli orari possono cambiare.",
+      "en": "Hours can change on public holidays."
+    },
+    "notAsked": {
+      "it": "Non chiesto",
+      "en": "Not asked"
+    },
+    "days": {
+      "it": [
+        "domenica",
+        "lunedì",
+        "martedì",
+        "mercoledì",
+        "giovedì",
+        "venerdì",
+        "sabato"
+      ],
+      "en": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "paracetamolo-500",
+      "name": {
+        "it": "Paracetamolo 500 mg, compresse",
+        "en": "Paracetamol 500 mg tablets"
+      },
+      "category": "medicine",
+      "price": "4.50",
+      "stock": 42,
+      "prescription": false,
+      "topics": [
+        "headache",
+        "fever"
+      ],
+      "avoid": [],
+      "aliases": [
+        "paracetamolo",
+        "paracetamol",
+        "acetaminophen",
+        "tachipirina"
+      ],
+      "note": {
+        "it": "Dolore e febbre",
+        "en": "Pain and fever"
+      }
+    },
+    {
+      "id": "ibuprofene-200",
+      "name": {
+        "it": "Ibuprofene 200 mg, compresse",
+        "en": "Ibuprofen 200 mg tablets"
+      },
+      "category": "medicine",
+      "price": "6.90",
+      "stock": 28,
+      "prescription": false,
+      "topics": [
+        "headache",
+        "fever"
+      ],
+      "avoid": [
+        "stomach"
+      ],
+      "aliases": [
+        "ibuprofene",
+        "ibuprofen",
+        "moment",
+        "brufen"
+      ],
+      "note": {
+        "it": "Dolore e febbre",
+        "en": "Pain and fever"
+      }
+    },
+    {
+      "id": "antiacido",
+      "name": {
+        "it": "Antiacido, compresse masticabili",
+        "en": "Antacid chewable tablets"
+      },
+      "category": "medicine",
+      "price": "7.80",
+      "stock": 17,
+      "prescription": false,
+      "topics": [
+        "stomach"
+      ],
+      "avoid": [],
+      "aliases": [
+        "antiacido",
+        "antacid",
+        "maalox",
+        "gaviscon"
+      ],
+      "note": {
+        "it": "Bruciore e acidità",
+        "en": "Heartburn and acidity"
+      }
+    },
+    {
+      "id": "cetirizina-10",
+      "name": {
+        "it": "Cetirizina 10 mg, compresse",
+        "en": "Cetirizine 10 mg tablets"
+      },
+      "category": "medicine",
+      "price": "6.20",
+      "stock": 12,
+      "prescription": false,
+      "topics": [
+        "allergy"
+      ],
+      "avoid": [],
+      "aliases": [
+        "cetirizina",
+        "cetirizine",
+        "antistaminico",
+        "antihistamine",
+        "zirtec"
+      ],
+      "note": {
+        "it": "Sintomi allergici",
+        "en": "Allergy symptoms"
+      }
+    },
+    {
+      "id": "gel-antinfiammatorio",
+      "name": {
+        "it": "Gel antinfiammatorio",
+        "en": "Anti-inflammatory gel"
+      },
+      "category": "medicine",
+      "price": "9.40",
+      "stock": 9,
+      "prescription": false,
+      "topics": [
+        "muscle"
+      ],
+      "avoid": [],
+      "aliases": [
+        "gel antinfiammatorio",
+        "voltaren",
+        "diclofenac"
+      ],
+      "note": {
+        "it": "Uso esterno",
+        "en": "For use on the skin"
+      }
+    },
+    {
+      "id": "pastiglie-gola",
+      "name": {
+        "it": "Pastiglie balsamiche per la gola",
+        "en": "Soothing throat lozenges"
+      },
+      "category": "wellness",
+      "price": "5.10",
+      "stock": 31,
+      "prescription": false,
+      "topics": [
+        "cough",
+        "cold",
+        "throat"
+      ],
+      "avoid": [],
+      "aliases": [
+        "pastiglie",
+        "lozenges",
+        "caramelle per la gola"
+      ],
+      "note": {
+        "it": "Danno sollievo alla gola",
+        "en": "Soothe the throat"
+      }
+    },
+    {
+      "id": "spray-salino",
+      "name": {
+        "it": "Spray nasale salino",
+        "en": "Saline nasal spray"
+      },
+      "category": "device",
+      "price": "6.30",
+      "stock": 24,
+      "prescription": false,
+      "topics": [
+        "cold",
+        "allergy"
+      ],
+      "avoid": [],
+      "aliases": [
+        "spray nasale",
+        "spray salino",
+        "nasal spray",
+        "saline",
+        "soluzione fisiologica"
+      ],
+      "note": {
+        "it": "Libera il naso, senza principi attivi",
+        "en": "Clears the nose, no active ingredient"
+      }
+    },
+    {
+      "id": "cerotto-calore",
+      "name": {
+        "it": "Cerotti riscaldanti",
+        "en": "Heat patches"
+      },
+      "category": "device",
+      "price": "8.90",
+      "stock": 0,
+      "prescription": false,
+      "topics": [
+        "muscle"
+      ],
+      "avoid": [],
+      "aliases": [
+        "cerotto",
+        "cerotti",
+        "heat patch*",
+        "patches"
+      ],
+      "note": {
+        "it": "Calore sulla zona dolente",
+        "en": "Warmth on the sore area"
+      }
+    },
+    {
+      "id": "tisana-relax",
+      "name": {
+        "it": "Tisana alla camomilla",
+        "en": "Chamomile tea"
+      },
+      "category": "wellness",
+      "price": "4.20",
+      "stock": 19,
+      "prescription": false,
+      "topics": [
+        "sleep"
+      ],
+      "avoid": [],
+      "aliases": [
+        "tisana",
+        "camomilla",
+        "chamomile",
+        "herbal tea"
+      ],
+      "note": {
+        "it": "Per il rito della sera",
+        "en": "For the evening routine"
+      }
+    },
+    {
+      "id": "termometro",
+      "name": {
+        "it": "Termometro digitale",
+        "en": "Digital thermometer"
+      },
+      "category": "device",
+      "price": "9.90",
+      "stock": 14,
+      "prescription": false,
+      "topics": [
+        "fever"
+      ],
+      "avoid": [],
+      "aliases": [
+        "termometro",
+        "thermometer"
+      ],
+      "note": {
+        "it": "Lettura rapida",
+        "en": "Quick reading"
+      }
+    },
+    {
+      "id": "misuratore-pressione",
+      "name": {
+        "it": "Misuratore di pressione da braccio",
+        "en": "Upper arm blood pressure monitor"
+      },
+      "category": "device",
+      "price": "45.00",
+      "stock": 6,
+      "prescription": false,
+      "topics": [],
+      "avoid": [],
+      "aliases": [
+        "misuratore",
+        "pressione",
+        "blood pressure",
+        "sfigmomanometro"
+      ],
+      "note": {
+        "it": "Memoria delle misurazioni",
+        "en": "Stores readings"
+      }
+    },
+    {
+      "id": "crema-solare",
+      "name": {
+        "it": "Crema solare SPF 50+",
+        "en": "Sunscreen SPF 50+"
+      },
+      "category": "care",
+      "price": "18.90",
+      "stock": 22,
+      "prescription": false,
+      "topics": [],
+      "avoid": [],
+      "aliases": [
+        "crema solare",
+        "solare",
+        "protezione solare",
+        "sunscreen",
+        "sun cream"
+      ],
+      "note": {
+        "it": "Anche per pelli sensibili",
+        "en": "Also for sensitive skin"
+      }
+    },
+    {
+      "id": "crema-idratante",
+      "name": {
+        "it": "Crema idratante corpo",
+        "en": "Body moisturiser"
+      },
+      "category": "care",
+      "price": "15.50",
+      "stock": 13,
+      "prescription": false,
+      "topics": [],
+      "avoid": [],
+      "aliases": [
+        "crema idratante",
+        "idratante",
+        "moisturiser",
+        "moisturizer",
+        "body cream"
+      ],
+      "note": {
+        "it": "Per pelle secca",
+        "en": "For dry skin"
+      }
+    },
+    {
+      "id": "amoxicillina",
+      "name": {
+        "it": "Amoxicillina 1 g, compresse",
+        "en": "Amoxicillin 1 g tablets"
+      },
+      "category": "medicine",
+      "price": "6.50",
+      "stock": 20,
+      "prescription": true,
+      "topics": [],
+      "avoid": [],
+      "aliases": [
+        "amoxicillina",
+        "amoxicillin",
+        "augmentin"
+      ],
+      "note": {
+        "it": "Antibiotico",
+        "en": "Antibiotic"
+      }
+    }
+  ]
+}
